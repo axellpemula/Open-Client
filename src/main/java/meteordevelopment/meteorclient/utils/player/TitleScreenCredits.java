@@ -48,14 +48,15 @@ public class TitleScreenCredits {
 
                 GithubRepo repo = credit.addon.getRepo();
                 Http.Request request = Http.get("https://api.github.com/repos/%s/branches/%s".formatted(repo.getOwnerName(), repo.branch()));
-                request.exceptionHandler(e -> MeteorClient.LOG.error("Could not fetch repository information for addon '%s'.".formatted(credit.addon.name), e));
+                request.exceptionHandler(e -> MeteorClient.LOG.error("Could not fetch repository information for addon '{}'.", credit.addon.name, e));
                 repo.authenticate(request);
                 HttpResponse<Response> res = request.sendJsonResponse(Response.class);
 
                 switch (res.statusCode()) {
                     case Http.UNAUTHORIZED -> {
                         String message = "Invalid authentication token for repository '%s'".formatted(repo.getOwnerName());
-                        mc.getToastManager().add(new MeteorToast(Items.BARRIER, "GitHub: Unauthorized", message));
+                        MeteorToast toast = new MeteorToast.Builder("GitHub: Unauthorized").icon(Items.BARRIER).text(message).build();
+                        mc.getToastManager().add(toast);
                         MeteorClient.LOG.warn(message);
                         if (System.getenv("meteor.github.authorization") == null) {
                             MeteorClient.LOG.info("Consider setting an authorization " +
@@ -69,7 +70,7 @@ public class TitleScreenCredits {
                         if (!credit.addon.getCommit().equals(res.body().commit.sha)) {
                             synchronized (credit.text) {
                                 credit.text.append(Text.literal("*").formatted(Formatting.RED));
-                                ((IText) credit.text).meteor$invalidateCache();
+                                ((IText) ((Text) credit.text)).meteor$invalidateCache(); // ???
                             }
                         }
                     }

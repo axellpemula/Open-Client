@@ -7,34 +7,34 @@ package meteordevelopment.meteorclient.mixin;
 
 import meteordevelopment.meteorclient.systems.modules.Modules;
 import meteordevelopment.meteorclient.systems.modules.world.Ambience;
-import meteordevelopment.meteorclient.utils.render.color.Color;
-import net.minecraft.client.render.*;
-import net.minecraft.client.util.math.MatrixStack;
-import org.joml.Matrix4f;
+import net.minecraft.client.render.Camera;
+import net.minecraft.client.render.SkyRendering;
+import net.minecraft.client.render.state.SkyRenderState;
+import net.minecraft.client.world.ClientWorld;
+import net.minecraft.world.dimension.DimensionType;
+import org.joml.Vector4fc;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(SkyRendering.class)
-public abstract class SkyRenderingMixin {
-    // Ambience
+public class SkyRenderingMixin {
+    @Inject(method = "updateRenderState", at = @At("TAIL"))
+    private void updateRenderState(ClientWorld world, float tickProgress, Camera camera, SkyRenderState state, CallbackInfo ci) {
+        Ambience ambience = Modules.get().get(Ambience.class);
+        if (!ambience.isActive()) return;
 
-    @Inject(method = "renderEndSky", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/BufferRenderer;drawWithGlobalProgram(Lnet/minecraft/client/render/BuiltBuffer;)V"))
-    private void onRenderEndSkyDraw(MatrixStack matrices, CallbackInfo info) {
+        if (ambience.endSky.get()) state.skybox = DimensionType.Skybox.END;
+        if (ambience.customSkyColor.get()) state.skyColor = ambience.skyColor().getPacked();
+    }
+
+    @ModifyArg(method = "renderEndSky", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gl/DynamicUniforms;write(Lorg/joml/Matrix4fc;Lorg/joml/Vector4fc;Lorg/joml/Vector3fc;Lorg/joml/Matrix4fc;)Lcom/mojang/blaze3d/buffers/GpuBufferSlice;"))
+    private Vector4fc modifyEndSkyColor(Vector4fc original) {
         Ambience ambience = Modules.get().get(Ambience.class);
 
-        if (ambience.isActive() && ambience.endSky.get() && ambience.customSkyColor.get()) {
-            Color customEndSkyColor = ambience.skyColor();
-
-            Tessellator tessellator = Tessellator.getInstance();
-            BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
-            Matrix4f matrix4f = matrices.peek().getPositionMatrix();
-
-            bufferBuilder.vertex(matrix4f, -100.0F, -100.0F, -100.0F).texture(0.0F, 0.0F).color(customEndSkyColor.r, customEndSkyColor.g, customEndSkyColor.b, 255);
-            bufferBuilder.vertex(matrix4f, -100.0F, -100.0F, 100.0F).texture(0.0F, 16.0F).color(customEndSkyColor.r, customEndSkyColor.g, customEndSkyColor.b, 255);
-            bufferBuilder.vertex(matrix4f, 100.0F, -100.0F, 100.0F).texture(16.0F, 16.0F).color(customEndSkyColor.r, customEndSkyColor.g, customEndSkyColor.b, 255);
-            bufferBuilder.vertex(matrix4f, 100.0F, -100.0F, -100.0F).texture(16.0F, 0.0F).color(customEndSkyColor.r, customEndSkyColor.g, customEndSkyColor.b, 255);
-        }
+        if (ambience.isActive() && ambience.endSky.get() && ambience.customSkyColor.get()) return ambience.skyColor().getVec4f();
+        else return original;
     }
 }

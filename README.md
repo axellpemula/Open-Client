@@ -1,8 +1,8 @@
 # Open Client
 
-Mod client utility untuk Minecraft Java Edition (Fabric) — hasil fork dari [Meteor Client](https://github.com/MeteorDevelopment/meteor-client) dengan branding dan tampilan UI yang berbeda.
+Mod client utility untuk Minecraft Java Edition (Fabric) — hasil fork dari [Meteor Client](https://github.com/MeteorDevelopment/meteor-client) (branch `1.21.11`) dengan branding dan tampilan UI yang berbeda.
 
-![Minecraft](https://img.shields.io/badge/Minecraft-1.21.3-brightgreen) ![Fabric](https://img.shields.io/badge/Fabric-Loader-orange) ![License](https://img.shields.io/badge/License-GPL--3.0-blue)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.11-brightgreen) ![Fabric](https://img.shields.io/badge/Fabric-Loader-orange) ![License](https://img.shields.io/badge/License-GPL--3.0-blue)
 
 ## Tentang
 
@@ -11,6 +11,7 @@ Open Client adalah fork open-source dari Meteor Client. Seluruh fitur module dar
 - **Branding** — nama mod "Open Client" (id: `open-client`)
 - **UI** — tema dengan warna aksen teal/cyan, ikon dan splash screen baru
 - **Konfigurasi terpisah** — folder config sendiri (`config/open-client/`), tidak bentrok dengan Meteor Client asli
+- **Tanpa layanan Meteor** — tidak ada panggilan API `meteorclient.com` (cape & online players dihapus), link dokumentasi menunjuk ke repo ini
 
 ## Build
 
@@ -20,11 +21,11 @@ Prasyarat: JDK 21.
 ./gradlew build
 ```
 
-Hasil build ada di `build/libs/` (butuh akses internet ke Maven Fabric, dsb. saat pertama kali).
+Hasil build ada di `build/libs/`. Build otomatis juga berjalan via **GitHub Actions** (tab Actions) setiap push — hasilnya bisa diunduh sebagai artifact.
 
 ## Instalasi
 
-1. Install [Fabric Loader](https://fabricmc.net/) untuk Minecraft 1.21.3
+1. Install [Fabric Loader](https://fabricmc.net/) untuk Minecraft 1.21.11
 2. Letakkan jar hasil build (atau rilis) ke folder `mods/`
 3. Jalankan Minecraft — tombol `Right Shift` membuka GUI
 

@@ -1,4 +1,5 @@
 {
   "key.open-client.open-gui": "Open GUI",
-  "key.open-client.open-commands": "Open Commands"
+  "key.open-client.open-commands": "Open Commands",
+  "key.category.open-client.open-client": "Open Client"
 }

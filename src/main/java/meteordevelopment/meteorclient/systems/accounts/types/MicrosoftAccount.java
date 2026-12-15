@@ -31,26 +31,25 @@ public class MicrosoftAccount extends Account<MicrosoftAccount> {
         if (token == null) return false;
 
         super.login();
-        cache.loadHead();
 
-        setSession(new Session(cache.username, UndashedUuid.fromStringLenient(cache.uuid), token, Optional.empty(), Optional.empty(), Session.AccountType.MSA));
+        setSession(new Session(cache.username, UndashedUuid.fromStringLenient(cache.uuid), token, Optional.empty(), Optional.empty()));
         return true;
     }
 
     private @Nullable String auth() {
         MicrosoftLogin.LoginData data = MicrosoftLogin.login(name);
-        if (!data.isGood()) return null;
+        if (data == null || data.newRefreshToken() == null) return null;
 
-        name = data.newRefreshToken;
-        cache.username = data.username;
-        cache.uuid = data.uuid;
+        name = data.newRefreshToken();
+        cache.username = data.username();
+        cache.uuid = data.uuid();
 
-        return data.mcToken;
+        return data.mcToken();
     }
 
     @Override
     public boolean equals(Object o) {
-        if (!(o instanceof MicrosoftAccount)) return false;
-        return ((MicrosoftAccount) o).name.equals(this.name);
+        if (!(o instanceof MicrosoftAccount account)) return false;
+        return account.name.equals(this.name);
     }
 }

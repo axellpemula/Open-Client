@@ -5,6 +5,7 @@
 
 package meteordevelopment.meteorclient.systems.profiles;
 
+import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.hud.Hud;
 import meteordevelopment.meteorclient.systems.macros.Macros;
@@ -75,7 +76,8 @@ public class Profile implements ISerializable<Profile> {
     }
 
     public void load() {
-        File folder = getFile();
+        File folder = getSafeFile();
+        if (folder == null) return;
 
         if (hud.get()) Hud.get().load(folder);
         if (macros.get()) Macros.get().load(folder);
@@ -84,7 +86,8 @@ public class Profile implements ISerializable<Profile> {
     }
 
     public void save() {
-        File folder = getFile();
+        File folder = getSafeFile();
+        if (folder == null) return;
 
         if (hud.get()) Hud.get().save(folder);
         if (macros.get()) Macros.get().save(folder);
@@ -94,14 +97,29 @@ public class Profile implements ISerializable<Profile> {
 
     public void delete() {
         try {
-            FileUtils.deleteDirectory(getFile());
+            File folder = getSafeFile();
+            if (folder != null) FileUtils.deleteDirectory(folder);
         } catch (IOException e) {
-            e.printStackTrace();
+            MeteorClient.LOG.error("Error deleting profile {}", name.get(), e);
         }
     }
 
-    private File getFile() {
+    public File getFile() {
         return new File(Profiles.FOLDER, name.get());
+    }
+
+    public File getSafeFile() {
+        try {
+            File folder = getFile().getCanonicalFile();
+            File profilesFolder = Profiles.FOLDER.getCanonicalFile();
+
+            if (name.get().isEmpty() || !profilesFolder.equals(folder.getParentFile())) return null;
+
+            return folder;
+        } catch (IOException e) {
+            MeteorClient.LOG.error("Error resolving profile {}", name.get(), e);
+            return null;
+        }
     }
 
     @Override
@@ -116,7 +134,7 @@ public class Profile implements ISerializable<Profile> {
     @Override
     public Profile fromTag(NbtCompound tag) {
         if (tag.contains("settings")) {
-            settings.fromTag(tag.getCompound("settings"));
+            settings.fromTag(tag.getCompoundOrEmpty("settings"));
         }
 
         return this;

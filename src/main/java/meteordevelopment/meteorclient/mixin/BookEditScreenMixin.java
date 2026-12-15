@@ -6,6 +6,7 @@
 package meteordevelopment.meteorclient.mixin;
 
 import it.unimi.dsi.fastutil.io.FastByteArrayOutputStream;
+import meteordevelopment.meteorclient.MeteorClient;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.ingame.BookEditScreen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -32,13 +33,19 @@ import static meteordevelopment.meteorclient.MeteorClient.mc;
 public abstract class BookEditScreenMixin extends Screen {
     @Shadow @Final private List<String> pages;
     @Shadow private int currentPage;
-    @Shadow private boolean dirty;
+
+    @Shadow
+    protected abstract void updatePage();
+
+    @Shadow
+    protected abstract void openNextPage();
+
+    @Shadow
+    protected abstract void openPreviousPage();
 
     public BookEditScreenMixin(Text title) {
         super(title);
     }
-
-    @Shadow protected abstract void updateButtons();
 
     @Inject(method = "init", at = @At("TAIL"))
     private void onInit(CallbackInfo info) {
@@ -56,7 +63,7 @@ public abstract class BookEditScreenMixin extends Screen {
                     try {
                         NbtIo.write(tag, out);
                     } catch (IOException e) {
-                        e.printStackTrace();
+                        MeteorClient.LOG.error("Error writing the book to the output stream", e);
                     }
 
                     try {
@@ -86,28 +93,36 @@ public abstract class BookEditScreenMixin extends Screen {
                     try {
                         NbtCompound tag = NbtIo.readCompressed(in, NbtSizeTracker.ofUnlimitedBytes());
 
-                        NbtList listTag = tag.getList("pages", 8).copy();
+                        NbtList listTag = tag.getListOrEmpty("pages").copy();
 
                         pages.clear();
                         for(int i = 0; i < listTag.size(); ++i) {
-                            pages.add(listTag.getString(i));
+                            pages.add(listTag.getString(i, ""));
                         }
 
                         if (pages.isEmpty()) {
                             pages.add("");
                         }
 
-                        currentPage = tag.getInt("currentPage");
+                        currentPage = tag.getInt("currentPage", 0);
 
-                        dirty = true;
-                        updateButtons();
+                        updatePage();
                     } catch (IOException e) {
-                        e.printStackTrace();
+                        MeteorClient.LOG.error("Error reading the data from your clipboard", e);
                     }
                 })
                 .position(4, 4 + 20 + 2)
                 .size(120, 20)
                 .build()
         );
+    }
+
+    @Override
+    public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
+        if (verticalAmount == 0) return super.mouseScrolled(mouseX, mouseY, horizontalAmount, verticalAmount);
+
+        if (verticalAmount < 0) this.openNextPage();    // scroll down
+        else this.openPreviousPage();                   // scroll up
+        return true;
     }
 }
