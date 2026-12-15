@@ -9,7 +9,7 @@ Mod client utility untuk Minecraft Java Edition (Fabric) — hasil fork dari [Me
 Open Client adalah fork open-source dari Meteor Client. Seluruh fitur module dari Meteor (combat, movement, render, player, world, misc, dll.) tetap tersedia lengkap. Yang membedakan:
 
 - **Branding** — nama mod "Open Client" (id: `open-client`)
-- **UI** — tema dengan warna aksen teal/cyan, ikon dan splash screen baru
+- **UI** — theme **Open Client** yang ditulis dari nol (bukan theme Meteor): header gelap beraksen teal, tab dengan underline, module aktif bertint teal, slider fader, ikon & splash baru
 - **Konfigurasi terpisah** — folder config sendiri (`config/open-client/`), tidak bentrok dengan Meteor Client asli
 - **Tanpa layanan Meteor** — tidak ada panggilan API `meteorclient.com` (cape & online players dihapus), link dokumentasi menunjuk ke repo ini
 

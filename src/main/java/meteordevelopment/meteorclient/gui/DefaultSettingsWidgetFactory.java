@@ -9,7 +9,6 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import meteordevelopment.meteorclient.gui.renderer.GuiRenderer;
 import meteordevelopment.meteorclient.gui.screens.settings.*;
-import meteordevelopment.meteorclient.gui.themes.meteor.widgets.WMeteorLabel;
 import meteordevelopment.meteorclient.gui.utils.Cell;
 import meteordevelopment.meteorclient.gui.utils.CharFilter;
 import meteordevelopment.meteorclient.gui.utils.SettingsWidgetFactory;
@@ -501,7 +500,7 @@ public class DefaultSettingsWidgetFactory extends SettingsWidgetFactory {
         reset.tooltip = "Reset";
     }
 
-    private static class WSelectedCountLabel extends WMeteorLabel {
+    private static class WSelectedCountLabel extends meteordevelopment.meteorclient.gui.widgets.WLabel {
         private final Setting<?> setting;
         private int lastSize = -1;
 
@@ -520,7 +519,9 @@ public class DefaultSettingsWidgetFactory extends SettingsWidgetFactory {
                 lastSize = size;
             }
 
-            super.onRender(renderer, mouseX, mouseY, delta);
+            if (!text.isEmpty()) {
+                renderer.text(text, x, y, color != null ? color : theme.textColor(), title);
+            }
         }
 
         public static int getSize(Setting<?> setting) {

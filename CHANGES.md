@@ -17,9 +17,31 @@ Fork ini berbasis **branch `1.21.11`** dari [MeteorDevelopment/meteor-client](ht
 
 ## UI & tampilan
 
+### Theme baru dari nol (`gui/themes/openclient/`)
+
+Menu dirender oleh theme baru **`OpenClientTheme`** yang ditulis dari scratch (±24 kelas widget sendiri, package `meteordevelopment.meteorclient.gui.themes.openclient.*`) — bukan modifikasi visual theme Meteor:
+
+| Elemen | Meteor | Open Client |
+|---|---|---|
+| Header window | Bar penuh warna aksen (ungu) | Strip gelap `#0B0D13` + **garis aksen teal 2px** di bawahnya |
+| Tab top bar | Tombol polos abu | Tab aktif **berwarna teal + underline teal**, tab non-aktif teks sekunder |
+| Module aktif | Latar abu-abu + bar aksen ungu | **Tint teal** + bar aksen teal + **judul module berubah teal** |
+| Border umum | Hitam pekat | Slate `#2E3542` (hover/pressed lebih terang) |
+| Slider | Handle lingkaran | **Handle tegak ala fader** + track teal |
+| Checkbox | Kotak kecil di tengah | **Fill teal penuh** |
+| Separator | Gradasi putih | **Gradasi teal yang memudar ke tepi** |
+| Tombol konfirmasi | Balik warna hitam-putih | Balik warna **teal** |
+| Alignment module (default) | Center | **Left** (selaras dengan bar aksen) |
+
+- Kelas: `OpenClientTheme`, `OCWidget`, dan widget `OC*` (window, top bar, module, section, slider, textbox, dropdown, button, checkbox, dll.)
+- `GuiThemes`: registrasi `OpenClientTheme` (default, `select("Open Client")`) + `MeteorGuiTheme` tetap tersedia sebagai theme legacy **"Meteor"**
+- `DefaultSettingsWidgetFactory.WSelectedCountLabel` tidak lagi mewarisi `WMeteorLabel` (kini theme-agnostic via `WLabel`) — menghilangkan ketergantungan factory ke theme Meteor
+- `MeteorGuiTheme` (legacy): nama display dikembalikan ke "Meteor"; warna aksen default tetap teal `0,190,180` bila dipilih manual
+
+### Aset & branding
+
 | Berkas | Perubahan |
 |---|---|
-| `MeteorGuiTheme.java` | Nama tema default → "Open Client"; warna aksen & checkbox default: ungu `(145, 61, 226)` → **teal `(0, 190, 180)`** |
 | `MeteorToast.java` | Warna judul toast → teal `(0, 190, 180)` |
 | `assets/open-client/icon.png` | Ikon mod baru (lingkaran terbuka teal, 128×128) |
 | `SplashTextResourceSupplierMixin.java` | Splash screen title diganti untuk Open Client |
