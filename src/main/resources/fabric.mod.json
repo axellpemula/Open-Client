@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "name": "Open Client",
+  "id": "open-client",
+  "version": "${version}",
+  "description": "Based utility mod. An open-source fork of Meteor Client.",
+  "authors": [
+    "MineGame159",
+    "squidoodly",
+    "seasnail",
+    "axellpemula"
+  ],
+  "contact": {
+    "homepage": "https://github.com/axellpemula/Open-Client",
+    "issues": "https://github.com/axellpemula/Open-Client/issues",
+    "sources": "https://github.com/axellpemula/Open-Client"
+  },
+  "license": "GPL-3.0",
+  "icon": "assets/open-client/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "meteordevelopment.meteorclient.MeteorClient"
+    ]
+  },
+  "mixins": [
+    "open-client.mixins.json",
+    "open-client-baritone.mixins.json",
+    "open-client-indigo.mixins.json",
+    "open-client-sodium.mixins.json",
+    "open-client-lithium.mixins.json",
+    "open-client-viafabricplus.mixins.json"
+  ],
+  "accessWidener": "open-client.accesswidener",
+  "custom": {
+    "open-client:devbuild": "${devbuild}",
+    "open-client:color": "0,190,180",
+    "open-client:commit": "${commit}"
+  },
+  "depends": {
+    "java": ">=21",
+    "minecraft": ["1.21.2", "${minecraft_version}"],
+    "fabricloader": ">=${loader_version}"
+  },
+  "breaks": {
+    "optifabric": "*",
+    "feather": "*",
+    "origins": "*",
+    "wurst": "*",
+    "sodium": "<0.6.0",
+    "morechathistory": "*"
+  }
+}
