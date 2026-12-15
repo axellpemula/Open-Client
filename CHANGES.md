@@ -46,6 +46,10 @@ Fork ini berbasis **Meteor Client v0.5.9** ([MeteorDevelopment/meteor-client](ht
 - **Capes** — `utils/network/Capes.java` dihapus; mixin render cape (`CapeFeatureRendererMixin`, `ElytraFeatureRendererMixin`) dihapus dari kode & `open-client.mixins.json`. Cape Meteor tidak akan tampil; vanilla cape tetap jalan.
 - **Online players** — `utils/network/OnlinePlayers.java` dihapus; panggilan `update()`/`leave()` dihapus dari `MinecraftClientMixin` dan shutdown hook `MeteorClient`. Tidak ada data yang dikirim ke `meteorclient.com`.
 - Contoh alamat `pvp.meteorclient.com` di `ProfileArgumentType` → `play.example.com`
+- Link dokumentasi UI diarahkan ke fork ini (`https://github.com/axellpemula/Open-Client`):
+  - `NotebotCommand` (`.notebot help`) — sebelumnya wiki Notebot Guide Meteor
+  - `DiscordPresence` (tombol "Open documentation.") — sebelumnya wiki Starscript
+  - `Swarm` (tombol "Guide") — sebelumnya wiki Swarm Guide
 - Password placeholder internal `TheAlteningAccount` tidak diubah (bagian alur autentikasi, tidak ditampilkan ke user).
 
 **Tidak ada lagi panggilan jaringan ke `meteorclient.com` di fork ini.**
