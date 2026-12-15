@@ -41,10 +41,14 @@ Fork ini berbasis **Meteor Client v0.5.9** ([MeteorDevelopment/meteor-client](ht
 - `AddonManager.java` — website & repo GitHub mod utama menunjuk ke fork ini (`axellpemula/Open-Client`)
 - `.github/` — issue template, funding, dan workflow CI Meteor diganti dengan workflow build sederhana untuk fork ini
 
-## Yang tetap memakai layanan upstream
+## Yang dihapus (tidak lagi memanggil API upstream)
 
-- **Capes** (`Capes.java`) dan **online players** (`OnlinePlayers.java`) tetap memanggil API publik `meteorclient.com` — fitur cape Meteor dan status online tetap berfungsi. Ini layanan milik Meteor Development; bila dihapus, fitur cape/status online akan mati.
+- **Capes** — `utils/network/Capes.java` dihapus; mixin render cape (`CapeFeatureRendererMixin`, `ElytraFeatureRendererMixin`) dihapus dari kode & `open-client.mixins.json`. Cape Meteor tidak akan tampil; vanilla cape tetap jalan.
+- **Online players** — `utils/network/OnlinePlayers.java` dihapus; panggilan `update()`/`leave()` dihapus dari `MinecraftClientMixin` dan shutdown hook `MeteorClient`. Tidak ada data yang dikirim ke `meteorclient.com`.
+- Contoh alamat `pvp.meteorclient.com` di `ProfileArgumentType` → `play.example.com`
 - Password placeholder internal `TheAlteningAccount` tidak diubah (bagian alur autentikasi, tidak ditampilkan ke user).
+
+**Tidak ada lagi panggilan jaringan ke `meteorclient.com` di fork ini.**
 
 ## Yang TIDAK diubah (disengaja)
 
