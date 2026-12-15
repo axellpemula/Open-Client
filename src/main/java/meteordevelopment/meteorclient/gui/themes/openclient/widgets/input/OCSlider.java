@@ -1,0 +1,57 @@
+/*
+ * This file is part of the Meteor Client distribution (https://github.com/MeteorDevelopment/meteor-client).
+ * Copyright (c) Meteor Development.
+ */
+
+package meteordevelopment.meteorclient.gui.themes.openclient.widgets.input;
+
+import meteordevelopment.meteorclient.gui.renderer.GuiRenderer;
+import meteordevelopment.meteorclient.gui.themes.openclient.OCWidget;
+import meteordevelopment.meteorclient.gui.themes.openclient.OpenClientTheme;
+import meteordevelopment.meteorclient.gui.widgets.input.WSlider;
+
+/**
+ * Slider with a thin accent track and a rectangular fader-style handle.
+ */
+public class OCSlider extends WSlider implements OCWidget {
+    public OCSlider(double value, double min, double max) {
+        super(value, min, max);
+    }
+
+    @Override
+    protected void onRender(GuiRenderer renderer, double mouseX, double mouseY, double delta) {
+        double valueWidth = valueWidth();
+
+        renderBar(renderer, valueWidth);
+        renderHandle(renderer, valueWidth);
+    }
+
+    private void renderBar(GuiRenderer renderer, double valueWidth) {
+        OpenClientTheme theme = theme();
+
+        double s = theme.scale(3);
+        double handleSize = handleSize();
+
+        double x = this.x + handleSize / 2;
+        double y = this.y + height / 2 - s / 2;
+
+        renderer.quad(x, y, valueWidth, s, theme.sliderLeft.get());
+        renderer.quad(x + valueWidth, y, width - valueWidth - handleSize, s, theme.sliderRight.get());
+    }
+
+    private void renderHandle(GuiRenderer renderer, double valueWidth) {
+        OpenClientTheme theme = theme();
+
+        double s = handleSize();
+        double barWidth = theme.scale(3);
+        double inset = theme.scale(1);
+
+        renderer.quad(
+            x + valueWidth + (s - barWidth) / 2,
+            y + inset,
+            barWidth,
+            height - inset * 2,
+            theme.sliderHandle.get(dragging, handleMouseOver)
+        );
+    }
+}
